@@ -132,3 +132,24 @@ button,.button,select,input{max-width:100%}
  .scene-view{touch-action:pan-y}
  .button,.preset-row button,button{min-height:42px}
 }
+
+/* Keep the hero subject ticker fully visible on narrow phones. */
+@media(max-width:700px){
+ .ticker{
+  height:auto;
+  min-height:55px;
+  padding:13px 16px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-content:center;
+  gap:8px 12px;
+  white-space:normal;
+  overflow:visible;
+  text-align:center;
+  line-height:1.6;
+  font-size:clamp(7px,2.1vw,9px);
+  letter-spacing:.08em;
+ }
+ .ticker i{flex:0 0 auto}
+}
