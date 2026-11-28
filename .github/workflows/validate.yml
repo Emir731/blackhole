@@ -17,4 +17,4 @@ jobs:
       - name: Check JavaScript syntax
         run: node --check app.js && node --check physics.js && node --check tests/physics.test.cjs
       - name: Run analytical and numerical tests
-        run: node --test tests/physics.test.cjs
+        run: node --test tests/*.test.cjs
