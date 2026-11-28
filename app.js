@@ -67,7 +67,25 @@ $("start-range").addEventListener("input",e=>{state.r0=Number(e.target.value);up
 $("object-select").addEventListener("change",e=>{state.photon=e.target.value==="photon";});
 $("run-button").addEventListener("click",run);
 $("reset-button").addEventListener("click",()=>{state.a=.5;state.q=.3;state.L=3.8;state.r0=12;state.photon=false;$("spin-range").value=.5;$("charge-range").value=.3;$("impact-range").value=3.8;$("start-range").value=12;$("object-select").value="particle";updateControlLabels();run();});
-$("compare-button").addEventListener("click",updateComparison);
+function compareFour(){
+ const models=["schwarzschild","kerr","rn","kn"],colors=["#d6a15f","#80a8cf","#a6bc8e","#d18b82"];
+ const results=models.map(kind=>({kind,result:BlackHolePhysics.integrate({kind,a:state.a,q:state.q,L:state.L,r0:state.r0,photon:state.photon})}));
+ updateComparison();
+ const c=$("orbit-canvas"),ctx=c.getContext("2d"),w=c.width,h=c.height,cx=w/2,cy=h/2;
+ drawOrbit(null);
+ const scale=Math.min(w,h)*.43/Math.max(state.r0*1.25,3);
+ results.forEach((entry,i)=>{
+   const H=horizonData(entry.kind,entry.kind==="kerr"||entry.kind==="kn"?state.a:0,entry.kind==="rn"||entry.kind==="kn"?state.q:0);
+   if(H.exists){ctx.beginPath();ctx.arc(cx,cy,H.outer*scale,0,Math.PI*2);ctx.strokeStyle=colors[i]+"88";ctx.lineWidth=1.4;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([]);}
+   if(entry.result.ok){ctx.beginPath();entry.result.points.forEach((pt,j)=>{const x=cx+pt.x*scale,y=cy-pt.z*scale;j?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle=colors[i];ctx.lineWidth=2.2;ctx.stroke();}
+ });
+ $("plot-title").textContent="Same initial data / Four spacetime metrics";
+ $("solver-status").textContent="4 MODELS INTEGRATED";
+ $("lab-note").textContent="Four independent numerical integrations using the same initial radius, angular momentum, object type, and E = 1 in geometrized units. The models differ in their spin and charge parameters. Curves are equatorial neutral geodesics; each is terminated just outside its own Boyer–Lindquist outer horizon. The comparison is not a claim that all coordinate systems or physical parameters are observationally identical.";
+ $("steps-output").textContent=results.filter(x=>x.result.ok).length+"/4";
+ $("final-output").textContent="Four paths";
+}
+$("compare-button").addEventListener("click",compareFour);
 document.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{choose(b.dataset.pick);$("laboratory").scrollIntoView({behavior:"smooth"})}));
 $("menu-toggle").addEventListener("click",()=>document.querySelector(".nav").classList.toggle("open"));
 document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".nav").classList.remove("open")));
