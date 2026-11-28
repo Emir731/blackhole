@@ -74,7 +74,7 @@ const scene3D = (() => {
       const obj=root.children[0];root.remove(obj);
       obj.traverse?.(child=>{
         if(child.geometry)child.geometry.dispose();
-        if(child.material){const mats=Array.isArray(child.material)?child.material:[child.material];mats.forEach(m=>m.dispose());}
+        if(child.material){const mats=Array.isArray(child.material)?child.material:[child.material];mats.forEach(m=>{if(m.map)m.map.dispose();m.dispose();});}
       });
     }
   }
@@ -208,7 +208,7 @@ function run() {
   $("inner-output").textContent=result.horizons.inner>1e-7?fmt(result.horizons.inner)+" M":"—";
   $("steps-output").textContent=result.steps.toLocaleString();
   $("final-output").textContent=fmt(result.finalRadius)+" M";
-  $("lab-note").textContent=(state.photon?"Null geodesic":"Timelike geodesic")+" · "+(state.photon?"photon":"neutral "+state.object+" in point-particle approximation")+" · equatorial plane · RK4. The 3D path embeds the computed (r, φ) trajectory in the equatorial plane. The horizon shell and disk are visual guides, not a numerical-relativity rendering. Boyer–Lindquist integration stops just outside r = "+fmt(result.stopRadius,3)+" M.";
+  $("lab-note").textContent=(state.photon?"Null geodesic":"Timelike geodesic")+" · "+(state.photon?"photon":"neutral "+state.object+" in point-particle approximation")+" · equatorial plane · RK4. The 3D path embeds the computed (r, φ) trajectory in the equatorial plane. The horizon shell and disk are visual guides, not a numerical-relativity rendering. Playback advances uniformly through stored samples and is not a physical-time clock. Boyer–Lindquist integration stops just outside r = "+fmt(result.stopRadius,3)+" M.";
   scene3D.render(result,null);
 }
 function compareFour() {
@@ -231,13 +231,13 @@ function choose(k) {
 }
 function exportCSV() {
   if(!state.result||!state.result.ok){$("lab-note").textContent="Run a valid integration before exporting trajectory data.";return;}
-  const rows=[["sample","r_over_M","phi_rad","x_over_M","z_over_M"],...state.result.points.map((p,i)=>[i,p.r,p.phi,p.x,p.z])];
+  const rows=[["sample","affine_parameter","r_over_M","phi_rad","x_over_M","z_over_M"],...state.result.points.map((p,i)=>[i,p.lambda,p.r,p.phi,p.x,p.z])];
   const csv=rows.map(row=>row.map(v=>String(v)).join(",")).join("\n");
   downloadFile(csv,"blackhole-"+state.kind+"-trajectory.csv","text/csv;charset=utf-8");
 }
 function exportJSON() {
   if(!state.result||!state.result.ok){$("lab-note").textContent="Run a valid integration before exporting experiment data.";return;}
-  const payload={project:"BLACKHOLE Mathematical Laboratory",model:state.kind,parameters:{a:state.result.parameters.a,q:state.result.parameters.q,E:state.result.energy,L:state.result.angularMomentum,r0:state.r0,photon:state.photon},units:"G = c = M = 1",method:"fixed-step fourth-order Runge–Kutta",horizons:state.result.horizons,steps:state.result.steps,finalRadius:state.result.finalRadius,coordinateLimit:"Boyer–Lindquist integration terminates just outside the outer horizon.",points:state.result.points};
+  const payload={project:"BLACKHOLE Mathematical Laboratory",model:state.kind,parameters:{a:state.result.parameters.a,q:state.result.parameters.q,E:state.result.energy,L:state.result.angularMomentum,r0:state.r0,photon:state.photon},units:"G = c = M = 1",method:"fixed-step fourth-order Runge–Kutta",horizons:state.result.horizons,steps:state.result.steps,samples:state.result.samples,stepSize:state.result.stepSize,finalRadius:state.result.finalRadius,coordinateLimit:"Boyer–Lindquist integration terminates just outside the outer horizon.",points:state.result.points};
   downloadFile(JSON.stringify(payload,null,2),"blackhole-"+state.kind+"-experiment.json","application/json");
 }
 function downloadFile(content,name,type) {
@@ -274,7 +274,7 @@ $("export-csv").addEventListener("click",exportCSV);
 $("export-json").addEventListener("click",exportJSON);
 document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>applyPreset(b.dataset.preset)));
 document.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{choose(b.dataset.pick);$("laboratory").scrollIntoView({behavior:"smooth"});}));
-$("menu-toggle").addEventListener("click",()=>document.querySelector(".nav").classList.toggle("open"));
-document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".nav").classList.remove("open")));
+$("menu-toggle").addEventListener("click",()=>{const nav=document.querySelector(".nav"),open=nav.classList.toggle("open");$("menu-toggle").setAttribute("aria-expanded",String(open));});
+document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".nav").classList.remove("open");$("menu-toggle").setAttribute("aria-expanded","false");}));
 updateCalc();updateControlLabels();syncModelControls();updateComparison();drawPotential();updateClock();run();
 })();
