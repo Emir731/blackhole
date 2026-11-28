@@ -153,3 +153,12 @@ button,.button,select,input{max-width:100%}
  }
  .ticker i{flex:0 0 auto}
 }
+
+
+/* Keep each ticker label and its marker together on narrow screens. */
+.ticker-item{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+@media(max-width:700px){
+ .ticker{height:auto;min-height:55px;padding:13px 16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 16px;overflow:visible;white-space:normal;line-height:1.5;font-size:clamp(8px,2vw,9px);letter-spacing:.08em}
+ .ticker-item{flex:0 1 auto;max-width:100%;white-space:nowrap}
+ .ticker-item i{flex:0 0 auto}
+}
