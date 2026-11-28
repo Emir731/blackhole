@@ -4,7 +4,8 @@ const $=id=>document.getElementById(id);
 const state={kind:"schwarzschild",a:.5,q:.3,L:3.0,r0:12,photon:false,trajectory:"angular",object:"asteroid",result:null};
 const names={schwarzschild:"Schwarzschild",kerr:"Kerr",rn:"Reissner–Nordström",kn:"Kerr–Newman"};
 function fmt(v,n=3){return Number.isFinite(v)?v.toFixed(n):"—";}
-function params(){return BlackHolePhysics.parameters(state.kind,state.a,state.q);}\nfunction effectiveL(){return state.trajectory==="radial"?0:state.L;}
+function params(){return BlackHolePhysics.parameters(state.kind,state.a,state.q);}
+function effectiveL(){return state.trajectory==="radial"?0:state.L;}
 function horizonData(kind,a,q){return BlackHolePhysics.horizons(kind,a,q);}
 function drawOrbit(result){
  const c=$("orbit-canvas"),ctx=c.getContext("2d"),w=c.width,h=c.height,cx=w/2,cy=h/2;
@@ -74,10 +75,10 @@ $("start-range").addEventListener("input",e=>{state.r0=Number(e.target.value);up
 $("object-select").addEventListener("change",e=>{state.object=e.target.value;state.photon=e.target.value==="photon";});
 $("trajectory-select").addEventListener("change",e=>{state.trajectory=e.target.value;updateControlLabels();});
 $("run-button").addEventListener("click",run);
-$("reset-button").addEventListener("click",()=>{state.a=.5;state.q=.3;state.L=3.8;state.r0=12;state.photon=false;$("spin-range").value=.5;$("charge-range").value=.3;$("impact-range").value=3.0;$("start-range").value=12;$("object-select").value="asteroid";state.object="asteroid";state.trajectory="angular";$("trajectory-select").value="angular";state.photon=false;updateControlLabels();run();});
+$("reset-button").addEventListener("click",()=>{state.a=.5;state.q=.3;state.L=3.0;state.r0=12;state.photon=false;$("spin-range").value=.5;$("charge-range").value=.3;$("impact-range").value=3.0;$("start-range").value=12;$("object-select").value="asteroid";state.object="asteroid";state.trajectory="angular";$("trajectory-select").value="angular";state.photon=false;updateControlLabels();run();});
 function compareFour(){
  const models=["schwarzschild","kerr","rn","kn"],colors=["#d6a15f","#80a8cf","#a6bc8e","#d18b82"];
- const results=models.map(kind=>({kind,result:BlackHolePhysics.integrate({kind,a:state.a,q:state.q,L:state.L,r0:state.r0,photon:state.photon})}));
+ const results=models.map(kind=>({kind,result:BlackHolePhysics.integrate({kind,a:state.a,q:state.q,L:effectiveL(),r0:state.r0,photon:state.photon})}));
  updateComparison();
  const c=$("orbit-canvas"),ctx=c.getContext("2d"),w=c.width,h=c.height,cx=w/2,cy=h/2;
  drawOrbit(null);
