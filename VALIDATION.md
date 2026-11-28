@@ -4,9 +4,9 @@
 
 Run the complete suite with:
 
-\`\`\`bash
+```bash
 node --test tests/*.test.cjs
-\`\`\`
+```
 
 The GitHub Actions validation workflow runs JavaScript syntax checks and the full Node.js test suite for pushes and pull requests targeting main.
 
