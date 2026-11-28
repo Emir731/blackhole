@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const state={kind:"schwarzschild",a:.5,q:.3,L:3.8,r0:12,photon:false,result:null};
+const state={kind:"schwarzschild",a:.5,q:.3,L:3.0,r0:12,photon:false,result:null};
 const names={schwarzschild:"Schwarzschild",kerr:"Kerr",rn:"Reissner–Nordström",kn:"Kerr–Newman"};
 function fmt(v,n=3){return Number.isFinite(v)?v.toFixed(n):"—";}
 function params(){return BlackHolePhysics.parameters(state.kind,state.a,state.q);}
@@ -66,7 +66,7 @@ $("impact-range").addEventListener("input",e=>{state.L=Number(e.target.value);up
 $("start-range").addEventListener("input",e=>{state.r0=Number(e.target.value);updateControlLabels()});
 $("object-select").addEventListener("change",e=>{state.photon=e.target.value==="photon";});
 $("run-button").addEventListener("click",run);
-$("reset-button").addEventListener("click",()=>{state.a=.5;state.q=.3;state.L=3.8;state.r0=12;state.photon=false;$("spin-range").value=.5;$("charge-range").value=.3;$("impact-range").value=3.8;$("start-range").value=12;$("object-select").value="particle";updateControlLabels();run();});
+$("reset-button").addEventListener("click",()=>{state.a=.5;state.q=.3;state.L=3.8;state.r0=12;state.photon=false;$("spin-range").value=.5;$("charge-range").value=.3;$("impact-range").value=3.0;$("start-range").value=12;$("object-select").value="particle";updateControlLabels();run();});
 function compareFour(){
  const models=["schwarzschild","kerr","rn","kn"],colors=["#d6a15f","#80a8cf","#a6bc8e","#d18b82"];
  const results=models.map(kind=>({kind,result:BlackHolePhysics.integrate({kind,a:state.a,q:state.q,L:state.L,r0:state.r0,photon:state.photon})}));
