@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#08090b">
   <meta name="description" content="An interactive mathematical laboratory for black-hole spacetimes, exact solutions, geodesics, and proofs.">
-  <title>BLACKHOLE — Mathematical Laboratory</title>
+  <title>BLACKHOLE — Mathematical Laboratory</title>\n  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -43,7 +43,7 @@
 <label for="object-select">Test object</label><select id="object-select"><option value="particle">Neutral massive particle</option><option value="photon">Photon (null geodesic)</option></select>
 <div class="control-row"><label for="spin-range">Spin parameter <span id="spin-value">a / M = 0.50</span></label><input id="spin-range" type="range" min="0" max="0.95" step="0.01" value="0.5"></div>
 <div class="control-row"><label for="charge-range">Charge parameter <span id="charge-value">Q / M = 0.30</span></label><input id="charge-range" type="range" min="0" max="0.95" step="0.01" value="0.3"></div>
-<div class="control-row"><label for="impact-range">Angular momentum <span id="impact-value">L / M = 3.80</span></label><input id="impact-range" type="range" min="0" max="8" step="0.05" value="3.8"></div>
+<div class="control-row"><label for="impact-range">Angular momentum <span id="impact-value">L / M = 3.00</span></label><input id="impact-range" type="range" min="0" max="8" step="0.05" value="3.0"></div>
 <div class="control-row"><label for="start-range">Initial radius <span id="start-value">r₀ / M = 12.0</span></label><input id="start-range" type="range" min="6" max="30" step="0.5" value="12"></div>
 <div class="control-actions"><button class="button primary full" id="run-button">Integrate geodesic <span>↗</span></button><button class="button quiet full" id="reset-button">Reset parameters</button></div><p class="control-foot">Equatorial motion · neutral test body · geometrized units G = c = M = 1</p></aside>
 <div class="lab-output"><div class="plot-top"><div><span class="plot-kicker">NUMERICAL TRAJECTORY</span><h3 id="plot-title">Schwarzschild / Equatorial plane</h3></div><span class="status" id="solver-status">READY</span></div><div class="plot-wrap"><canvas id="orbit-canvas" width="900" height="560" aria-label="Computed equatorial trajectory plot"></canvas><div class="plot-legend"><span><i class="legend-path"></i> Integrated path</span><span><i class="legend-horizon"></i> Outer horizon</span><span><i class="legend-origin"></i> r = 0</span></div></div><div class="metrics"><div><span>OUTER HORIZON</span><strong id="horizon-output">2.000 M</strong></div><div><span>INNER HORIZON</span><strong id="inner-output">—</strong></div><div><span>INTEGRATION STEPS</span><strong id="steps-output">—</strong></div><div><span>FINAL RADIUS</span><strong id="final-output">—</strong></div></div><p class="lab-disclaimer" id="lab-note">The solver integrates the equatorial radial potential for a neutral test particle. Boyer–Lindquist coordinates are singular at the horizon; the integration terminates just outside it.</p></div></div>
