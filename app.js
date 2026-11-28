@@ -210,6 +210,7 @@ function run() {
   $("final-output").textContent=fmt(result.finalRadius)+" M";
   $("lab-note").textContent=(state.photon?"Null geodesic":"Timelike geodesic")+" · "+(state.photon?"photon":"neutral "+state.object+" in point-particle approximation")+" · equatorial plane · RK4. The 3D path embeds the computed (r, φ) trajectory in the equatorial plane. The horizon shell and disk are visual guides, not a numerical-relativity rendering. Playback advances uniformly through stored samples and is not a physical-time clock. Boyer–Lindquist integration stops just outside r = "+fmt(result.stopRadius,3)+" M.";
   scene3D.render(result,null);
+  $("scene-legend").innerHTML='<span><i class="legend-path"></i> '+names[state.kind]+' geodesic</span><span><i class="legend-horizon"></i> Horizon guide</span><span><i class="legend-disk"></i> Schematic disk</span><span>Visual guides are not solved matter.</span>';
 }
 function compareFour() {
   const models=["schwarzschild","kerr","rn","kn"];
@@ -218,6 +219,7 @@ function compareFour() {
     return {kind,result:BlackHolePhysics.integrate({kind,a,q,L:effectiveL(),r0:state.r0,photon:state.photon})};
   });
   state.comparison=results;updateComparison();scene3D.render(state.result,results);
+  $("scene-legend").innerHTML=results.map(entry=>'<span><i style="background:#'+colors[entry.kind].toString(16).padStart(6,"0")+'"></i> '+names[entry.kind]+'</span>').join("")+'<span>Four numerical equatorial paths</span>';
   $("plot-title").textContent="Same initial data / four spacetime metrics";
   setStatus(results.every(x=>x.result.ok)?"4 MODELS INTEGRATED":"PARTIAL COMPARISON",results.every(x=>x.result.ok)?"#92b69a":"#d6a15f");
   $("lab-note").textContent="Four independent integrations share E = 1, initial radius, angular momentum and particle type. Spin and charge differ by metric family. Curves are neutral equatorial geodesics; each stops outside its own Boyer–Lindquist outer horizon. This controlled comparison is not an assertion of identical observational preparation.";
