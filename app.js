@@ -218,7 +218,14 @@ function compareFour() {
     const a=kind==="kerr"||kind==="kn"?state.a:0,q=kind==="rn"||kind==="kn"?state.q:0;
     return {kind,result:BlackHolePhysics.integrate({kind,a,q,L:effectiveL(),r0:state.r0,photon:state.photon})};
   });
-  state.comparison=results;updateComparison();scene3D.render(state.result,results);
+  state.comparison=results;updateComparison();
+  const selected=results.find(entry=>entry.kind===state.kind);
+  if(selected&&selected.result.ok){
+    state.result=selected.result;
+    $("horizon-output").textContent=fmt(selected.result.horizons.outer)+" M";
+    $("inner-output").textContent=selected.result.horizons.inner>1e-7?fmt(selected.result.horizons.inner)+" M":"—";
+  }
+  scene3D.render(state.result,results);
   $("scene-legend").innerHTML=results.map(entry=>'<span><i style="background:#'+colors[entry.kind].toString(16).padStart(6,"0")+'"></i> '+names[entry.kind]+'</span>').join("")+'<span>Four numerical equatorial paths</span>';
   $("plot-title").textContent="Same initial data / four spacetime metrics";
   setStatus(results.every(x=>x.result.ok)?"4 MODELS INTEGRATED":"PARTIAL COMPARISON",results.every(x=>x.result.ok)?"#92b69a":"#d6a15f");
