@@ -44,3 +44,91 @@ button:disabled,input:disabled{cursor:not-allowed}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--amber);color:#15120e;padding:10px 14px;font:600 11px var(--font)}
 .skip-link:focus{top:10px}
 .noscript-note{margin:0;padding:18px 6%;background:#241b12;color:#f1d6b3;font-size:12px}
+
+
+/* Mobile fit pass: prevent horizontal page overflow and let dense content reflow. */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{overflow-wrap:break-word}
+main,header,footer,section,article,nav,.section,.section-head,.hero,.lab-shell,.lab-output,.controls,.clock-panel,.split-panel,.potential-panel{min-width:0;max-width:100%}
+img,svg,video,canvas{max-width:100%}
+.equation-panel,.derivation,.calculator,.controls,.lab-output,.potential-panel,.clock-panel{min-width:0}
+.equation,.equation-panel{overflow-x:auto;overscroll-behavior-inline:contain}
+.formula,.equation-foot,.theorem-body,.reference-list p,.lab-disclaimer,.scientific-note{overflow-wrap:anywhere}
+.solution-card,.foundation-grid article,.analysis-card,.geometry-grid article,.comparison-item{min-width:0}
+.comparison-item b,.metrics strong{overflow-wrap:anywhere}
+.scene-wrap,.scene-view,.scene-view canvas{max-width:100%;min-width:0}
+.scene-view{width:100%;overflow:hidden}
+.scene-hud{max-width:100%;min-width:0}
+.scene-hud span{min-width:0;overflow-wrap:anywhere}
+.plot-wrap,.plot-wrap canvas,.potential-panel canvas{max-width:100%;min-width:0}
+button,.button,select,input{max-width:100%}
+@media(max-width:700px){
+ .topbar{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+ .brand{font-size:13px;letter-spacing:.07em}
+ .brand-mark{flex:0 0 31px}
+ .hero{padding-left:6%;padding-right:6%;overflow:hidden}
+ .hero h1{font-size:clamp(37px,10vw,48px);overflow-wrap:normal}
+ .hero-visual{width:100%;max-width:100%;overflow:hidden}
+ .hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .hero-meta strong{font-size:clamp(15px,4vw,18px)}
+ .hero-meta span{font-size:7px;letter-spacing:.04em}
+ .section{padding-left:5%;padding-right:5%}
+ .section-head{min-width:0}
+ .section-head h2{font-size:clamp(30px,8vw,42px);overflow-wrap:anywhere}
+ .equation-panel{padding:18px 16px}
+ .equation{font-size:clamp(15px,4vw,20px);white-space:normal;overflow-wrap:anywhere}
+ .equation-foot{flex-wrap:wrap;gap:8px 14px;text-align:center}
+ .solution-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .solution-card{padding:14px;min-height:0}
+ .solution-card h3{font-size:15px;overflow-wrap:anywhere}
+ .solution-card p{min-height:0}
+ .geometry-grid{grid-template-columns:minmax(0,1fr)}
+ .theorem-list summary{grid-template-columns:27px minmax(0,1fr) 16px;gap:8px;padding:18px 4px}
+ .theorem-list summary b{font-size:12px;overflow-wrap:anywhere}
+ .theorem-body{padding:0 12px 20px}
+ .lab-shell{grid-template-columns:minmax(0,1fr)}
+ .controls,.lab-output{padding:16px}
+ .plot-top{align-items:flex-start;gap:10px}
+ .plot-top>div{min-width:0}
+ .plot-top h3{font-size:14px;overflow-wrap:anywhere}
+ .status{white-space:nowrap}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metrics>div{min-width:0;padding:11px 9px}
+ .metrics strong{font-size:13px}
+ .comparison-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .comparison-item{padding:12px}
+ .comparison-item b{font-size:18px}
+ .clock-panel{padding:18px}
+ .clock-result{flex-wrap:wrap}
+ .potential-panel{padding:17px}
+ .potential-caption{gap:12px;flex-wrap:wrap}
+ .reference-list>a{grid-template-columns:22px minmax(0,1fr);gap:10px;padding:16px 4px}
+ .reference-list b{overflow-wrap:anywhere}
+ .closing{padding:80px 6%}
+ .closing h2{font-size:clamp(40px,11vw,64px);overflow-wrap:anywhere}
+ footer{padding-left:6%;padding-right:6%}
+ .scene-view{height:clamp(300px,105vw,430px);min-height:300px}
+ .scene-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scene-toolbar .button{padding:11px 8px;gap:7px;font-size:9px;white-space:normal}
+ .preset-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .preset-row button{min-width:0;padding:10px 4px;font-size:7px;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+ .section{padding-left:16px;padding-right:16px}
+ .hero h1{font-size:37px}
+ .hero-actions{align-items:stretch;gap:10px}
+ .hero-actions .button{padding:12px 11px;gap:9px}
+ .solution-grid{grid-template-columns:minmax(0,1fr)}
+ .solution-card{padding:18px}
+ .hero-meta{gap:8px}
+ .hero-meta strong{font-size:15px}
+ .hero-meta span{font-size:6px}
+ .scene-hud{font-size:6px;letter-spacing:.06em}
+ .scene-toolbar{grid-template-columns:minmax(0,1fr)}
+ .preset-row{grid-template-columns:minmax(0,1fr)}
+ .metrics strong{font-size:12px}
+}
+@media(hover:none) and (pointer:coarse){
+ .scene-view{touch-action:pan-y}
+ .button,.preset-row button,button{min-height:42px}
+}
