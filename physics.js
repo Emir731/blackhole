@@ -46,7 +46,7 @@
     // L is the conserved axial angular momentum (impact parameter for photons).
     const V=radialPotential(r0,E,L,mu,p.a,p.q);
     if(V < -1e-8) return {ok:false,error:"These initial conditions are not allowed by the radial geodesic potential. Reduce angular momentum or increase the starting radius."};
-    let sign=-1, y=[r0,0,0], points=[];
+    let sign=-1, y=[r0,0,-Math.sqrt(Math.max(0,V))/(r0*r0)], points=[];
     for(let i=0;i<steps;i++){
       const r=y[0];
       if(!Number.isFinite(r)||r<=stop) break;
