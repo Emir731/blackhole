@@ -1,10 +1,10 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const state={kind:"schwarzschild",a:.5,q:.3,L:3.0,r0:12,photon:false,result:null};
+const state={kind:"schwarzschild",a:.5,q:.3,L:3.0,r0:12,photon:false,trajectory:"angular",object:"asteroid",result:null};
 const names={schwarzschild:"Schwarzschild",kerr:"Kerr",rn:"Reissner–Nordström",kn:"Kerr–Newman"};
 function fmt(v,n=3){return Number.isFinite(v)?v.toFixed(n):"—";}
-function params(){return BlackHolePhysics.parameters(state.kind,state.a,state.q);}
+function params(){return BlackHolePhysics.parameters(state.kind,state.a,state.q);}\nfunction effectiveL(){return state.trajectory==="radial"?0:state.L;}
 function horizonData(kind,a,q){return BlackHolePhysics.horizons(kind,a,q);}
 function drawOrbit(result){
  const c=$("orbit-canvas"),ctx=c.getContext("2d"),w=c.width,h=c.height,cx=w/2,cy=h/2;
@@ -25,7 +25,7 @@ function updateCalc(){
 }
 function updateControlLabels(){
  $("spin-value").textContent="a / M = "+fmt(state.a,2);$("charge-value").textContent="Q / M = "+fmt(state.q,2);
- $("impact-value").textContent="L / M = "+fmt(state.L,2);$("start-value").textContent="r₀ / M = "+fmt(state.r0,1);
+ $("impact-value").textContent="L / M = "+fmt(effectiveL(),2);$("impact-range").disabled=state.trajectory==="radial";$("impact-range").style.opacity=state.trajectory==="radial"?".35":"1";$("start-value").textContent="r₀ / M = "+fmt(state.r0,1);
 }
 function syncModelControls(){
  const k=state.kind;$("spin-range").disabled=k==="schwarzschild"||k==="rn";$("charge-range").disabled=k==="schwarzschild"||k==="kerr";
@@ -33,7 +33,7 @@ function syncModelControls(){
 }
 function run(){
  const p=params();$("solver-status").textContent="INTEGRATING";$("solver-status").style.color="#d6a15f";
- const result=BlackHolePhysics.integrate({kind:state.kind,a:p.a,q:p.q,L:state.L,r0:state.r0,photon:state.photon});
+ const result=BlackHolePhysics.integrate({kind:state.kind,a:p.a,q:p.q,L:effectiveL(),r0:state.r0,photon:state.photon});
  state.result=result;
  if(!result.ok){$("solver-status").textContent="INVALID INITIAL DATA";$("solver-status").style.color="#d66d5f";$("lab-note").textContent=result.error;drawOrbit(null);$("steps-output").textContent="—";$("final-output").textContent="—";return;}
  $("solver-status").textContent="INTEGRATION COMPLETE";$("solver-status").style.color="#92b69a";
@@ -41,13 +41,20 @@ function run(){
  $("horizon-output").textContent=fmt(result.horizons.outer)+" M";
  $("inner-output").textContent=result.horizons.inner>1e-7?fmt(result.horizons.inner)+" M":"—";
  $("steps-output").textContent=result.steps.toLocaleString();$("final-output").textContent=fmt(result.finalRadius)+" M";
- $("lab-note").textContent=(state.photon?"Null geodesic":"Timelike geodesic")+" · neutral test object · equatorial plane · RK4 integration. Boyer–Lindquist coordinates are singular at the horizon, so the numerical path terminates at r = "+fmt(result.stopRadius,3)+" M. This is a coordinate limitation, not a physical halt.";
+ $("lab-note").textContent=(state.photon?"Null geodesic":"Timelike geodesic")+" · "+(state.photon?"photon":"neutral "+state.object+" in point-particle approximation")+" · equatorial plane · RK4 integration. Boyer–Lindquist coordinates are singular at the horizon, so the numerical path terminates at r = "+fmt(result.stopRadius,3)+" M. This is a coordinate limitation, not a physical halt.";
  drawOrbit(result);
 }
 function updateComparison(){
  const vals=["schwarzschild","kerr","rn","kn"].map(k=>{const a=k==="kerr"||k==="kn"?state.a:0,q=k==="rn"||k==="kn"?state.q:0;return {k,H:horizonData(k,a,q)}});
  $("comparison-grid").innerHTML=vals.map(v=>'<div class="comparison-item"><span>'+names[v.k].toUpperCase()+'</span><b>'+(v.H.exists?fmt(v.H.outer)+" M":"No horizon")+'</b><small>'+(v.H.exists?(v.H.extremal?"Extremal outer horizon":"Outer horizon"):"Naked singularity domain")+'</small></div>').join("");
 }
+function updateClock(){
+ const ratio=Number($("clock-range").value),rate=Math.sqrt(Math.max(0,1-1/ratio));
+ $("clock-radius-label").textContent="r / rₛ = "+fmt(ratio,2);
+ $("clock-result").textContent=fmt(rate,3);
+ $("clock-percent").textContent=fmt(rate*100,1)+"% of distant clock rate";
+}
+$("clock-range").addEventListener("input",updateClock);
 function drawPotential(){
  const c=$("potential-canvas"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.fillStyle="#111316";ctx.fillRect(0,0,w,h);
  const left=55,right=w-20,top=20,bottom=h-35,x=r=>left+(r-2)/(18)*(right-left),y=v=>bottom-(v+.12)/1.15*(bottom-top);
@@ -64,9 +71,10 @@ $("spin-range").addEventListener("input",e=>{state.a=Number(e.target.value);upda
 $("charge-range").addEventListener("input",e=>{state.q=Number(e.target.value);updateControlLabels();updateComparison()});
 $("impact-range").addEventListener("input",e=>{state.L=Number(e.target.value);updateControlLabels()});
 $("start-range").addEventListener("input",e=>{state.r0=Number(e.target.value);updateControlLabels()});
-$("object-select").addEventListener("change",e=>{state.photon=e.target.value==="photon";});
+$("object-select").addEventListener("change",e=>{state.object=e.target.value;state.photon=e.target.value==="photon";});
+$("trajectory-select").addEventListener("change",e=>{state.trajectory=e.target.value;updateControlLabels();});
 $("run-button").addEventListener("click",run);
-$("reset-button").addEventListener("click",()=>{state.a=.5;state.q=.3;state.L=3.8;state.r0=12;state.photon=false;$("spin-range").value=.5;$("charge-range").value=.3;$("impact-range").value=3.0;$("start-range").value=12;$("object-select").value="particle";updateControlLabels();run();});
+$("reset-button").addEventListener("click",()=>{state.a=.5;state.q=.3;state.L=3.8;state.r0=12;state.photon=false;$("spin-range").value=.5;$("charge-range").value=.3;$("impact-range").value=3.0;$("start-range").value=12;$("object-select").value="asteroid";state.object="asteroid";state.trajectory="angular";$("trajectory-select").value="angular";state.photon=false;updateControlLabels();run();});
 function compareFour(){
  const models=["schwarzschild","kerr","rn","kn"],colors=["#d6a15f","#80a8cf","#a6bc8e","#d18b82"];
  const results=models.map(kind=>({kind,result:BlackHolePhysics.integrate({kind,a:state.a,q:state.q,L:state.L,r0:state.r0,photon:state.photon})}));
@@ -89,5 +97,5 @@ $("compare-button").addEventListener("click",compareFour);
 document.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{choose(b.dataset.pick);$("laboratory").scrollIntoView({behavior:"smooth"})}));
 $("menu-toggle").addEventListener("click",()=>document.querySelector(".nav").classList.toggle("open"));
 document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".nav").classList.remove("open")));
-updateCalc();updateControlLabels();syncModelControls();updateComparison();drawPotential();run();
+updateCalc();updateControlLabels();syncModelControls();updateComparison();drawPotential();updateClock();run();
 })();
