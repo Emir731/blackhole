@@ -47,3 +47,48 @@ test("all four metric families accept the shared capture experiment", () => {
     assert.ok(r.points.length > 10);
   }
 });
+
+
+test("photon radial infall uses a null geodesic", () => {
+  const result = integrate({ kind: "schwarzschild", L: 0, r0: 12, photon: true });
+  assert.equal(result.ok, true);
+  assert.equal(result.photon, true);
+  assert.ok(result.finalRadius > 2);
+  assert.ok(result.finalRadius < 2.1);
+});
+
+test("initial data at or inside the outer horizon are rejected", () => {
+  const result = integrate({ kind: "schwarzschild", L: 0, r0: 2 });
+  assert.equal(result.ok, false);
+  assert.match(result.error, /outside the outer event horizon/);
+});
+
+test("invalid integration controls are rejected", () => {
+  assert.equal(integrate({ r0: 12, steps: 0 }).ok, false);
+  assert.equal(integrate({ r0: 12, stepSize: -0.1 }).ok, false);
+});
+
+test("trajectory samples expose affine-parameter coordinates", () => {
+  const result = integrate({ kind: "schwarzschild", L: 0, r0: 12, steps: 300 });
+  assert.equal(result.ok, true);
+  assert.ok(result.steps >= result.samples);
+  assert.ok(Number.isFinite(result.points[0].lambda));
+  assert.ok(Number.isFinite(result.points[0].phi));
+  assert.ok(Number.isFinite(result.points[0].x));
+  assert.ok(Number.isFinite(result.points[0].z));
+});
+
+test("all supported metrics preserve valid horizon domains in the comparison", () => {
+  const cases = [
+    ["schwarzschild", 0, 0],
+    ["kerr", 0.5, 0],
+    ["rn", 0, 0.3],
+    ["kn", 0.5, 0.3]
+  ];
+  for (const [kind, a, q] of cases) {
+    const result = integrate({ kind, a, q, L: 0, r0: 12 });
+    assert.equal(result.ok, true, kind + ": " + result.error);
+    assert.ok(result.horizons.outer > 0);
+    assert.ok(result.finalRadius > result.horizons.outer);
+  }
+});
