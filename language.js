@@ -5,9 +5,13 @@ const reverse={"Mazmuna geç":"Skip to content","Esasy menýu":"Main navigation"
 const $=s=>document.querySelector(s);
 let current="tk";
 const attrMap={"aria-label":{"Main navigation":"Esasy menýu","Toggle navigation":"Menýuny aç ýa-da ýap","Interactive three-dimensional black-hole scene with computed equatorial geodesic":"Hasaplanan ekwatorial geodezikaly interaktiw üç ölçegli gara deşik sahnasy"}};
+Object.assign(translations,{"READY":"TAÝÝAR","Spin parameter":"Aýlanma parametri","Charge parameter":"Zarýad parametri","Angular momentum":"Burç impulsy","equatorial plane":"ekwatorial tekizlik","No horizon":"Gorizont ýok","Extremal outer horizon":"Ekstremal daşky gorizont","Over-extremal parameter domain":"Ekstremal çäkden geçen parametrler sebiti"});
+Object.assign(reverse,Object.fromEntries(Object.entries(translations).map(([en,tk])=>[tk,en])));
+const normalizedTranslations=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k.trim(),v]));
+const normalizedReverse=Object.fromEntries(Object.entries(reverse).map(([k,v])=>[k.trim(),v]));
 function translateTextNode(node,lang){
  const raw=node.nodeValue,trim=raw.trim();if(!trim)return;
- const table=lang==="tk"?translations:reverse;
+ const table=lang==="tk"?normalizedTranslations:normalizedReverse;
  if(Object.prototype.hasOwnProperty.call(table,trim)){
    const lead=raw.match(/^\\s*/)?.[0]||"",tail=raw.match(/\\s*$/)?.[0]||"";
    node.nodeValue=lead+table[trim]+tail;
@@ -20,12 +24,12 @@ function translateTree(root,lang){
  if(root.nodeType===1){
   ["aria-label","title","placeholder","content"].forEach(attr=>{
    const v=root.getAttribute(attr);if(!v)return;
-   const table=lang==="tk"?translations:reverse;
+   const table=lang==="tk"?normalizedTranslations:normalizedReverse;
    if(table[v])root.setAttribute(attr,table[v]);
   });
  }
  if(root.querySelectorAll)root.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{
-  ["aria-label","title","placeholder"].forEach(attr=>{const v=el.getAttribute(attr);const table=lang==="tk"?translations:reverse;if(v&&table[v])el.setAttribute(attr,table[v]);});
+  ["aria-label","title","placeholder"].forEach(attr=>{const v=el.getAttribute(attr);const table=lang==="tk"?normalizedTranslations:normalizedReverse;if(v&&table[v])el.setAttribute(attr,table[v]);});
  });
 }
 function setLanguage(lang){
