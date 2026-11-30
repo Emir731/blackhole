@@ -13,7 +13,7 @@ function translateTextNode(node,lang){
  const raw=node.nodeValue,trim=raw.trim();if(!trim)return;
  const table=lang==="tk"?normalizedTranslations:normalizedReverse;
  if(Object.prototype.hasOwnProperty.call(table,trim)){
-   const lead=raw.match(/^\\s*/)?.[0]||"",tail=raw.match(/\\s*$/)?.[0]||"";
+   const lead=raw.match(/^\s*/)?.[0]||"",tail=raw.match(/\s*$/)?.[0]||"";
    node.nodeValue=lead+table[trim]+tail;
  }
 }
