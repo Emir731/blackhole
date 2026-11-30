@@ -163,3 +163,13 @@ button,.button,select,input{max-width:100%}
  .ticker-item i{flex:0 0 auto}
  .ticker-item:last-child{grid-column:1/-1}
 }
+
+
+/* Language selector inside the mobile navigation drawer. */
+.language-switch{display:none}
+@media(max-width:700px){
+ .nav.open .language-switch{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:0 0 14px;margin-bottom:7px;border-bottom:1px solid var(--line)}
+ .language-switch span{width:100%;font:8px var(--mono);letter-spacing:.14em;color:var(--muted);margin-bottom:2px}
+ .language-switch button{background:#111316;border:1px solid var(--line);color:#aeb0b3;padding:8px 12px;font:9px var(--mono);cursor:pointer;min-height:36px}
+ .language-switch button[aria-pressed="true"]{border-color:var(--amber);color:var(--amber);background:#d6a15f12}
+}
