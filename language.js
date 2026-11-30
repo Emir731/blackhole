@@ -5,7 +5,7 @@ const reverse={"Mazmuna geç":"Skip to content","Esasy menýu":"Main navigation"
 const $=s=>document.querySelector(s);
 let current="tk";
 const attrMap={"aria-label":{"Main navigation":"Esasy menýu","Toggle navigation":"Menýuny aç ýa-da ýap","Interactive three-dimensional black-hole scene with computed equatorial geodesic":"Hasaplanan ekwatorial geodezikaly interaktiw üç ölçegli gara deşik sahnasy"}};
-Object.assign(translations,{"READY":"TAÝÝAR","Spin parameter":"Aýlanma parametri","Charge parameter":"Zarýad parametri","Angular momentum":"Burç impulsy","equatorial plane":"ekwatorial tekizlik","No horizon":"Gorizont ýok","Extremal outer horizon":"Ekstremal daşky gorizont","Over-extremal parameter domain":"Ekstremal çäkden geçen parametrler sebiti"});
+Object.assign(translations,{"Website language":"Web sahypasynyň dili","Toggle navigation":"Menýuny aç ýa-da ýap","Main navigation":"Esasy menýu","READY":"TAÝÝAR","Spin parameter":"Aýlanma parametri","Charge parameter":"Zarýad parametri","Angular momentum":"Burç impulsy","equatorial plane":"ekwatorial tekizlik","No horizon":"Gorizont ýok","Extremal outer horizon":"Ekstremal daşky gorizont","Over-extremal parameter domain":"Ekstremal çäkden geçen parametrler sebiti"});
 Object.assign(reverse,Object.fromEntries(Object.entries(translations).map(([en,tk])=>[tk,en])));
 const normalizedTranslations=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k.trim(),v]));
 const normalizedReverse=Object.fromEntries(Object.entries(reverse).map(([k,v])=>[k.trim(),v]));
